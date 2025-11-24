@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>제제자 자기관찰 프로토콜 - 민주 전용</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+    header {
+      background: #1f2933;
+      color: #fff;
+      padding: 16px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 900px;
+      margin: 16px auto 32px;
+      padding: 0 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    .card h3 {
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    label {
+      font-size: 14px;
+    }
+    .steps-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0;
+    }
+    .steps-list li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .steps-list input[type="checkbox"] {
+      margin-right: 6px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      border-radius: 8px;
+      border: 1px solid #d0d7e2;
+      padding: 8px 10px;
+      font-size: 14px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .row > div {
+      flex: 1 1 260px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .small {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .history-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0 0;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .history-list li {
+      font-size: 13px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      background: #f3f4f6;
+    }
+    .history-list li:hover {
+      background: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>제3자 자기관찰 프로토콜 🖤</h1>
+    <p>민주 전용 일일 심리훈련 웹버전 · 데이터는 이 브라우저에만 저장돼요 (localStorage 사용)</p>
+  </header>
+
+  <main>
+    <!-- 오늘 날짜 & 설명 -->
+    <div class="card">
+      <h2>오늘의 민주 체크인</h2>
+      <p id="today-text" class="small"></p>
+      <p class="small">
+        사용법: 아래 <strong>Step 1~7</strong>을 체크하고, 관찰자 시점의 일기를 적은 뒤
+        <strong>저장</strong>을 누르면 브라우저에 기록돼요.
+      </p>
+    </div>
+
+    <!-- Step 체크 -->
+    <div class="card">
+      <h2>Step 체크리스트</h2>
+      <ul class="steps-list" id="steps-list">
+        <li><label><input type="checkbox" data-key="step1" />Step 1 — 감정 라벨링 (지금 감정에 이름 붙였나요?)</label></li>
+        <li><label><input type="checkbox" data-key="step2" />Step 2 — 시점 전환 질문 (“이걸 다른 사람이 겪었다면 뭐라고 말해줄까?”)</label></li>
+        <li><label><input type="checkbox" data-key="step3" />Step 3 — 시각적 거리두기 (머릿속 또는 종이 위에서 ‘나’와 관찰자 ‘나’를 떠올렸나요?)</label></li>
+        <li><label><input type="checkbox" data-key="step4" />Step 4 — 사건-자아 분리 (“내가 문제”가 아니라 “오늘 사건이 힘들었다”고 말해봤나요?)</label></li>
+        <li><label><input type="checkbox" data-key="step5" />Step 5 — 관찰자 일기 작성</label></li>
+        <li><label><input type="checkbox" data-key="step6" />Step 6 — 회피/과몰입 체크 (“피하려고 관찰하는 건 아닌지” 잠깐 점검했나요?)</label></li>
+        <li><label><input type="checkbox" data-key="step7" />Step 7 — 1일 5분 메타인지 루틴(호흡·오늘의 민주 떠올리기·응원 한 문장)</label></li>
+      </ul>
+    </div>
+
+    <!-- 관찰자 일기 입력 -->
+    <div class="card">
+      <h2>관찰자 일기 ✍️</h2>
+      <div class="row">
+        <div>
+          <h3>1) 오늘 민주의 감정</h3>
+          <textarea id="feelings" placeholder="예: 불안 60%, 피로 30%, 서운함 10%"></textarea>
+        </div>
+        <div>
+          <h3>2) 관찰자로서 민주에게 해줄 말</h3>
+          <textarea id="observerMessage" placeholder="예: 오늘도 잘 버텼어. 이건 네 잘못이 아니야. 쉬어도 괜찮아."></textarea>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <div>
+          <h3>3) 오늘 민주가 살아낸 것 3가지</h3>
+          <textarea id="threeThings" placeholder="예: 병원에 다녀왔다 / 아이를 챙겼다 / 내 감정을 직면했다"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="save-btn">오늘 기록 저장하기</button>
+      <button class="btn btn-secondary" id="clear-today-btn">오늘 내용 지우기</button>
+      <p class="small">※ 저장 시 이 브라우저(localStorage)에만 저장되며, 새로고침해도 남아있어요.</p>
+    </div>
+
+    <!-- 히스토리 -->
+    <div class="card">
+      <h2>지난 기록 보기</h2>
+      <p class="small">날짜를 클릭하면 그날의 관찰자 일기가 불러와져요.</p>
+      <ul class="history-list" id="history-list"></ul>
+      <button class="btn btn-secondary" id="clear-all-btn">⚠️ 모든 기록 삭제하기</button>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "minjoo_self_distancing_logs_v1";
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function loadLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        console.error(e);
+        return {};
+      }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    }
+
+    function renderToday(logs) {
+      const todayKey = getTodayKey();
+      const today = logs[todayKey] || {};
+      document.getElementById("feelings").value = today.feelings || "";
+      document.getElementById("observerMessage").value = today.observerMessage || "";
+      document.getElementById("threeThings").value = today.threeThings || "";
+
+      const stepInputs = document.querySelectorAll("#steps-list input[type='checkbox']");
+      stepInputs.forEach(input => {
+        const key = input.dataset.key;
+        input.checked = !!(today.steps && today.steps[key]);
+      });
+    }
+
+    function renderHistory(logs) {
+      const historyList = document.getElementById("history-list");
+      historyList.innerHTML = "";
+      const keys = Object.keys(logs).sort().reverse(); // 최신순
+      keys.forEach(dateKey => {
+        const li = document.createElement("li");
+        li.textContent = dateKey;
+        li.addEventListener("click", () => {
+          const data = logs[dateKey];
+          document.getElementById("feelings").value = data.feelings || "";
+          document.getElementById("observerMessage").value = data.observerMessage || "";
+          document.getElementById("threeThings").value = data.threeThings || "";
+
+          const stepInputs = document.querySelectorAll("#steps-list input[type='checkbox']");
+          stepInputs.forEach(input => {
+            const key = input.dataset.key;
+            input.checked = !!(data.steps && data.steps[key]);
+          });
+        });
+        historyList.appendChild(li);
+      });
+    }
+
+    function init() {
+      const todayText = document.getElementById("today-text");
+      todayText.textContent = `오늘 날짜: ${getTodayKey()} · 민주 전용 자기관찰 훈련`;
+
+      let logs = loadLogs();
+      renderToday(logs);
+      renderHistory(logs);
+
+      document.getElementById("save-btn").addEventListener("click", () => {
+        const todayKey = getTodayKey();
+        const feelings = document.getElementById("feelings").value;
+        const observerMessage = document.getElementById("observerMessage").value;
+        const threeThings = document.getElementById("threeThings").value;
+
+        const steps = {};
+        document.querySelectorAll("#steps-list input[type='checkbox']").forEach(input => {
+          steps[input.dataset.key] = input.checked;
+        });
+
+        logs[todayKey] = { feelings, observerMessage, threeThings, steps };
+        saveLogs(logs);
+        renderHistory(logs);
+        alert("오늘 기록이 저장되었어요 🖤");
+      });
+
+      document.getElementById("clear-today-btn").addEventListener("click", () => {
+        document.getElementById("feelings").value = "";
+        document.getElementById("observerMessage").value = "";
+        document.getElementById("threeThings").value = "";
+        document.querySelectorAll("#steps-list input[type='checkbox']").forEach(input => {
+          input.checked = false;
+        });
+      });
+
+      document.getElementById("clear-all-btn").addEventListener("click", () => {
+        if (confirm("정말 모든 기록을 삭제할까요? 되돌릴 수 없어요.")) {
+          const logs = {};
+          saveLogs(logs);
+          renderToday(logs);
+          renderHistory(logs);
+        }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
